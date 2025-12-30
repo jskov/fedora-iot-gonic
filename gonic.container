@@ -28,12 +28,12 @@ Environment=TZ=Europe/Copenhagen
 
 HostName=music.mada.dk
 PublishPort=12443:80
-Volume=/opt/data/gonic/music.mada.dk.fullchain.pem:/tls_cert.pem:Z,ro
-Volume=/opt/data/gonic/music.mada.dk.key:/tls_key.pem:Z,ro
+Volume=/opt/data/gonic/music.mada.dk.fullchain.pem:/tls_cert.pem:ro
+Volume=/opt/data/gonic/music.mada.dk.key:/tls_key.pem:ro
 Volume=/opt/data/gonic/cache:/cache:Z,rw
 Volume=/opt/data/gonic/data:/data:Z,rw
 Volume=/opt/data/gonic/playlists:/playlists:Z,rw
-Volume=/opt/music:/music:Z,ro
+Volume=/opt/music:/music:ro
 
 GlobalArgs=--log-level=warn
 PodmanArgs=--cidfile=/var/run/user/3030/gonic.cid
