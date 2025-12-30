@@ -1,0 +1,42 @@
+# For Podman Quad
+# To be placed in /etc/containers/systemd/users/3030/gonic.container
+#
+# Debug rendering with:
+#  /usr/lib/systemd/user-generators/podman-user-generator --dryrun
+#
+# sudo systemctl daemon-reload
+# systemctl list-unit-files
+# systemctl start gonic
+#
+# sudo systemctl --user -M gonic@ status gonic
+
+[Service]
+# Allows long image download time
+TimeoutStartSec=900
+
+# Implied by systemd users/3030
+#User=gonic
+#Group=gonic
+
+[Container]
+Image = @GONIC_IMAGE@
+
+ContainerName=gonic
+Environment=TZ=Europe/Copenhagen
+HostName=music.mada.dk
+PublishPort=12443:443
+Volume=/opt/data/gonic/cache:/cache:Z,rw
+Volume=/opt/data/gonic/data:/data:Z,rw
+Volume=/opt/data/gonic/playlists:/playlists:Z,rw
+Volume=/opt/music:/music:Z,ro
+
+GlobalArgs=--log-level=warn
+PodmanArgs=--cidfile=/var/run/user/3030/gonic.cid
+
+[Unit]
+# Cannot depend on root service. Instead relies on gonic-prep comes before podman-user-wait-network-online.service
+#Requires=gonic-prep.service
+#After=gonic-prep.service
+
+[Install]
+WantedBy=default.target

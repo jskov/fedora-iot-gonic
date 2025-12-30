@@ -1,0 +1,26 @@
+# Preparation script for running gonic.
+# To be placed in /usr/lib/systemd/system/gonic-prep.service
+#
+# The script runs as root and contains actions to:
+# * Ensures user gonic is created
+# * Ensures the data folders are created
+# * Sets up linger for the gonic user
+
+[Service]
+Type=oneshot
+
+ExecStartPre=sh -c 'id gonic 2>/dev/null || useradd --uid 3030 gonic'
+ExecStartPre=-/bin/bash -c "/bin/mkdir -p /opt/data/gonic/cache && /bin/chown gonic:gonic /opt/data/gonic/cache"
+ExecStartPre=-/bin/bash -c "/bin/mkdir -p /opt/data/gonic/data && /bin/chown gonic:gonic /opt/data/gonic/data"
+ExecStartPre=-/bin/bash -c "/bin/mkdir -p /opt/data/gonic/playlists && /bin/chown gonic:gonic /opt/data/gonic/playlists"
+ExecStart=loginctl enable-linger gonic
+RemainAfterExit=true
+
+[Unit]
+# Wait for sysusers (so creating user is ok)
+After=systemd-sysusers.service
+# Do it before network-online which user quadlets wait for
+Before=network-online.target
+
+[Install]
+WantedBy=default.target
