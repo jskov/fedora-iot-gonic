@@ -51,3 +51,6 @@ install -Dp -m644 %{_builddir}/gonic.container %{buildroot}/etc/containers/syste
 /etc/containers/systemd/users/3030/gonic.container
 
 %changelog
+* Tue Dec 30 2025 Jesper Skov <jskov@mada.dk> 0.19.0-0
+- New package built with tito
+
