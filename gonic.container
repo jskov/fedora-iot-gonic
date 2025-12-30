@@ -22,9 +22,14 @@ TimeoutStartSec=900
 Image = @GONIC_IMAGE@
 
 ContainerName=gonic
+Environment=GONIC_TLS_CERT=/tls_cert.pem
+Environment=GONIC_TLS_KEY=/tls_key.pem
 Environment=TZ=Europe/Copenhagen
+
 HostName=music.mada.dk
-PublishPort=12443:443
+PublishPort=12443:80
+Volume=/opt/data/gonic/music.mada.dk.fullchain.pem:/tls_cert.pem:Z,ro
+Volume=/opt/data/gonic/music.mada.dk.key:/tls_key.pem:Z,ro
 Volume=/opt/data/gonic/cache:/cache:Z,rw
 Volume=/opt/data/gonic/data:/data:Z,rw
 Volume=/opt/data/gonic/playlists:/playlists:Z,rw
