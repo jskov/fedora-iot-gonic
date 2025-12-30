@@ -56,7 +56,7 @@ Install the RPM; the --uninstall allows updating an existing layered rpm (older 
 $ scp /tmp/tito/x86_64/gonic* mada:/tmp/
 
 $ mv /tmp/gonic-* ~/_local_layers/gonic/
-$ sudo rpm-ostree install /var/home/jskov/_local_layers/gonic/xxx-0.fc43.x86_64.rpm --uninstall gonic
+$ sudo rpm-ostree install /var/home/jskov/_local_layers/gonic/gonic-0.19.0-0.git.2.2a9554f.fc43.x86_64.rpm --uninstall gonic
 ```
 
 Enable the prep-service; the systemd policy for enabling a service does not appear to work (on Atom?):
@@ -83,6 +83,16 @@ $ journalctl -f -n 1000 | grep gonic
 
 (the web console is accessed via the reverse-proxy).
 
+### Data
+
+The package relies on data being provided in:
+
+```
+ /opt/data/gonic/music.mada.dk.key            The TLS private key
+ /opt/data/gonic/music.mada.dk.fullchain.pem  The TLS certificate chain
+ /opt/music/                                  The music to play
+```
+
 ## Notes
 
 ### Debugging
@@ -96,6 +106,12 @@ $ sudo su - gonic
 [gonic]$ podman stop gonic
 (run the ExecStart command - but remove -d)
 [gonic]$ /usr/bin/podman XXX
+```
+
+It should be possible to access (locally) with:
+
+```console
+$ curl -v --connect-to music.mada.dk:443:10.0.0.10:12443 https://music.mada.dk
 ```
 
 ### Systemd
